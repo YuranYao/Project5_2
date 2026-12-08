@@ -1,5 +1,9 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { courses } from '../data/courses'
+import CourseCard from '../components/CourseCard.vue'
+
+const recommended = courses.slice(0, 3)
 </script>
 
 <template>
@@ -18,14 +22,16 @@ import { RouterLink } from 'vue-router'
       </div>
     </section>
 
-    <!-- 推荐课程（占位，阶段二填充真实数据） -->
+    <!-- 推荐课程 -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">推荐课程</h2>
           <RouterLink to="/courses" class="section-more">查看全部课程 →</RouterLink>
         </div>
-        <p class="placeholder">课程内容正在准备中，敬请期待。</p>
+        <div class="recommended-grid">
+          <CourseCard v-for="course in recommended" :key="course.id" :course="course" />
+        </div>
       </div>
     </section>
 
@@ -115,13 +121,10 @@ import { RouterLink } from 'vue-router'
   font-weight: 500;
 }
 
-.placeholder {
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  text-align: center;
+.recommended-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
 }
 
 .feature-grid {
