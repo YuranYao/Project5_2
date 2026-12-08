@@ -1,0 +1,14 @@
+{
+  "template_version": "1.0",
+  "timezone": "Asia/Shanghai",
+  "period_start": "2026-12-06T00:00:00+08:00",
+  "period_end_exclusive": "2026-12-07T00:00:00+08:00",
+  "scope": "project",
+  "project": "DEMO_PROJECT",
+  "work_document": "REPLACE_WITH_AUTHORIZED_DOCUMENT",
+  "communication_document": "REPLACE_WITH_AUTHORIZED_DOCUMENT",
+  "github_repository": "OWNER/REPO",
+  "identity_mapping": "CONFIRM_BEFORE_PERSONAL_REPORT",
+  "output": "local_draft",
+  "secrets": "Use CLI secure storage; never put secrets here"
+}
