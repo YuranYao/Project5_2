@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import CourseListView from '../views/CourseListView.vue'
 import CourseDetailView from '../views/CourseDetailView.vue'
+import LoginView from '../views/LoginView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -9,6 +10,7 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomeView },
     { path: '/courses', name: 'courses', component: CourseListView },
     { path: '/courses/:id', name: 'course-detail', component: CourseDetailView },
+    { path: '/login', name: 'login', component: LoginView },
   ],
   scrollBehavior() {
     return { top: 0 }

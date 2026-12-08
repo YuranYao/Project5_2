@@ -1,5 +1,8 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
+
+const { isLoggedIn, nickname, logout } = useAuth()
 </script>
 
 <template>
@@ -18,6 +21,18 @@ import { RouterLink } from 'vue-router'
           课程列表
         </RouterLink>
       </nav>
+
+      <div class="account">
+        <template v-if="isLoggedIn">
+          <span class="account-name">你好，{{ nickname }}</span>
+          <button class="btn btn-outline account-logout" @click="logout">
+            退出登录
+          </button>
+        </template>
+        <RouterLink v-else to="/login" class="btn btn-primary account-login">
+          登录
+        </RouterLink>
+      </div>
     </div>
   </header>
 </template>
@@ -80,5 +95,37 @@ import { RouterLink } from 'vue-router'
 .nav-link.active {
   color: var(--primary);
   background: var(--primary-soft);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.account-logout {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+.account-login {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .account-name {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+  }
 }
 </style>
